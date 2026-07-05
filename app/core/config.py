@@ -10,6 +10,11 @@ class Settings(BaseSettings):
     debug: bool = False
     data_dir: str = "data"
     log_level: str = "INFO"
+    log_format: str = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    log_file_enabled: bool = True
+    log_dir: str = "logs"
+    log_file_suffix: str = "%Y-%m-%d.log"
+    interval: int = 1  # days
     secret_key: str = "your-secret-key-change-in-production"
     
     # Database

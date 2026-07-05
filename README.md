@@ -6,36 +6,36 @@ A **production-ready** REST API built with FastAPI for tracking issues. Features
 
 ### Core Features
 
--   ✅ Full CRUD operations for issues
--   ✅ Data validation with Pydantic schemas
--   ✅ UUID generation for issue IDs
--   ✅ Priority levels (low, medium, high)
--   ✅ Status tracking (open, in_progress, closed)
--   ✅ **PostgreSQL database** with async support
--   ✅ **Docker Compose** for easy setup
--   ✅ Dual storage: PostgreSQL or JSON files (fallback)
--   ✅ Auto-generated API documentation (Swagger UI)
+- ✅ Full CRUD operations for issues
+- ✅ Data validation with Pydantic schemas
+- ✅ UUID generation for issue IDs
+- ✅ Priority levels (low, medium, high)
+- ✅ Status tracking (open, in_progress, closed)
+- ✅ **PostgreSQL database** with async support
+- ✅ **Docker Compose** for easy setup
+- ✅ Dual storage: PostgreSQL or JSON files (fallback)
+- ✅ Auto-generated API documentation (Swagger UI)
 
 ### Production Features
 
--   ✅ **Layered Architecture** - Clean separation: API/Service/Repository
--   ✅ **Async Operations** - Full async/await with asyncpg
--   ✅ **Connection Pooling** - Efficient database connection management
--   ✅ **Environment Configuration** - Pydantic Settings with .env support
--   ✅ **Structured Logging** - Application-wide logging system
--   ✅ **Error Handling** - Global exception middleware
--   ✅ **Pagination & Filtering** - Query parameters for efficient data retrieval
--   ✅ **Background Tasks** - Async email notifications
--   ✅ **Rate Limiting** - IP-based request throttling
--   ✅ **Request Tracking** - Unique request IDs for debugging
--   ✅ **Comprehensive Testing** - Unit and integration tests with pytest
--   ✅ **Custom Middleware** - Timing, error handling, rate limiting, CORS
+- ✅ **Layered Architecture** - Clean separation: API/Service/Repository
+- ✅ **Async Operations** - Full async/await with asyncpg
+- ✅ **Connection Pooling** - Efficient database connection management
+- ✅ **Environment Configuration** - Pydantic Settings with .env support
+- ✅ **Structured Logging** - Application-wide logging system
+- ✅ **Error Handling** - Global exception middleware
+- ✅ **Pagination & Filtering** - Query parameters for efficient data retrieval
+- ✅ **Background Tasks** - Async email notifications
+- ✅ **Rate Limiting** - IP-based request throttling
+- ✅ **Request Tracking** - Unique request IDs for debugging
+- ✅ **Comprehensive Testing** - Unit and integration tests with pytest
+- ✅ **Custom Middleware** - Timing, error handling, rate limiting, CORS
 
 ## 📋 Requirements
 
--   Python 3.9+
--   Docker & Docker Compose (for PostgreSQL)
--   pip
+- Python 3.9+
+- Docker & Docker Compose (for PostgreSQL)
+- pip
 
 ## 🚀 Quick Start
 
@@ -48,13 +48,13 @@ git clone <repository-url>
 cd fastapi-template
 ```
 
-2. Start PostgreSQL with Docker:
+2.Start PostgreSQL with Docker:
 
 ```bash
 docker-compose up -d
 ```
 
-3. Create virtual environment and install dependencies:
+3.Create virtual environment and install dependencies:
 
 ```bash
 python -m venv .venv
@@ -66,13 +66,13 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-3. Install dependencies:
+4.Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Create environment configuration:
+5.Create environment configuration:
 
 ```bash
 # Copy the example env file
@@ -89,14 +89,20 @@ Start the development server:
 fastapi dev main.py
 ```
 
+Or with uvicorn directly:
+
+```bash
+uvicorn main:app --reload
+```
+
 The API will be available at `http://localhost:8000`
 
 ## 📚 API Documentation
 
 Once running, visit:
 
--   **Swagger UI**: `http://localhost:8000/docs` - Interactive API documentation
--   **ReDoc**: `http://localhost:8000/redoc` - Alternative API documentation
+- **Swagger UI**: `http://localhost:8000/docs` - Interactive API documentation
+- **ReDoc**: `http://localhost:8000/redoc` - Alternative API documentation
 
 ## 🔗 API Endpoints
 
@@ -183,6 +189,16 @@ RATE_LIMIT_WINDOW_SECONDS=60
 CORS_ORIGINS=*
 ```
 
+## Locate the Configuration
+
+- Windows: %APPDATA%\Code\User\settings.json
+- MacOS: $HOME/Library/Application Support/Code/User/settings.json
+- Linux: $HOME/.config/Code/User/settings.jsonShortcut: Press Ctrl + Shift + P (or Cmd + Shift + P on Mac) to open the Command Palette, type "Preferences: Open User Settings (JSON)", and press Enter.Project Workspace Settings:Located at the root of your project folder under .vscode/settings.json.
+
+## If using the "Markdown All in One" Extension
+
+- https://marketplace.visualstudio.com/items?itemName=We0M.markdown-list
+
 ## 🧪 Testing
 
 Run the test suite:
@@ -205,13 +221,13 @@ pytest -v
 
 The test suite includes:
 
--   ✅ Health check endpoint
--   ✅ CRUD operations (Create, Read, Update, Delete)
--   ✅ Data validation and error handling
--   ✅ Pagination functionality
--   ✅ Filtering by status and priority
--   ✅ 404 error responses
--   ✅ Default values and edge cases
+- ✅ Health check endpoint
+- ✅ CRUD operations (Create, Read, Update, Delete)
+- ✅ Data validation and error handling
+- ✅ Pagination functionality
+- ✅ Filtering by status and priority
+- ✅ 404 error responses
+- ✅ Default values and edge cases
 
 ## 🔧 Middleware
 
@@ -219,8 +235,8 @@ The test suite includes:
 
 Tracks request processing time and adds headers:
 
--   `X-Process-Time` - Processing time in seconds
--   `X-Request-ID` - Unique request identifier
+- `X-Process-Time` - Processing time in seconds
+- `X-Request-ID` - Unique request identifier
 
 ### Error Handler Middleware
 
@@ -236,9 +252,9 @@ Catches unhandled exceptions and returns consistent error responses:
 
 Protects against abuse with IP-based throttling:
 
--   Configurable request limits
--   Returns 429 status when exceeded
--   Adds rate limit headers to responses
+- Configurable request limits
+- Returns 429 status when exceeded
+- Adds rate limit headers to responses
 
 ### CORS Middleware
 
@@ -248,12 +264,12 @@ Enables cross-origin requests from frontend applications (configurable via envir
 
 Background tasks run asynchronously without blocking responses:
 
--   📧 **Email Notifications** - Sent when issues are created, updated, or deleted
--   📈 **Analytics Processing** - Issue data processing for metrics
+- 📧 **Email Notifications** - Sent when issues are created, updated, or deleted
+- 📈 **Analytics Processing** - Issue data processing for metrics
 
 ## 🎯 Project Structure
 
-```
+```text
 fastapi-issue-tracker/
 ├── main.py                      # Application entry point
 ├── requirements.txt             # Python dependencies
@@ -287,8 +303,8 @@ fastapi-issue-tracker/
 
 The `docs/` folder contains comprehensive learning materials:
 
--   **[crash_course.md](docs/crash_course.md)** - Complete FastAPI tutorial covering all core concepts
--   **[improvements.md](docs/improvements.md)** - Detailed guide to production improvements
+- **[crash_course.md](docs/crash_course.md)** - Complete FastAPI tutorial covering all core concepts
+- **[improvements.md](docs/improvements.md)** - Detailed guide to production improvements
 
 ## 🎓 What You'll Learn
 
@@ -345,10 +361,10 @@ To extend this project further:
 
 Contributions are welcome! Feel free to:
 
--   Report bugs
--   Suggest new features
--   Submit pull requests
--   Improve documentation
+- Report bugs
+- Suggest new features
+- Submit pull requests
+- Improve documentation
 
 ## 📄 License
 
